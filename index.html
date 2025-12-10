@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Конвертер валют</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1><i class="fas fa-exchange-alt"></i> Конвертер валют</h1>
+            <div class="base-currency-selector">
+                <label for="base-currency">Базовая валюта:</label>
+                <select id="base-currency">
+                    <option value="RUB">RUB - Российский рубль</option>
+                    <option value="USD">USD - Доллар США</option>
+                    <option value="EUR">EUR - Евро</option>
+                    <option value="GBP">GBP - Британский фунт</option>
+                    <option value="JPY">JPY - Японская иена</option>
+                    <option value="CNY">CNY - Китайский юань</option>
+                    <option value="CHF">CHF - Швейцарский франк</option>
+                </select>
+                <button id="refresh-rates" class="refresh-btn" title="Обновить курсы">
+                    <i class="fas fa-sync-alt"></i>
+                </button>
+            </div>
+        </header>
+
+        <nav class="main-nav">
+            <button class="nav-btn active" data-page="converter">
+                <i class="fas fa-calculator"></i> Конвертер
+            </button>
+            <button class="nav-btn" data-page="rates">
+                <i class="fas fa-chart-line"></i> Курсы валют
+            </button>
+        </nav>
+
+        <main class="main-content">
+            <div id="converter-page" class="page active">
+                <div class="converter-container">
+                    <h2><i class="fas fa-exchange-alt"></i> Конвертер валют</h2>
+                    <p class="page-description">
+                        Введите запрос в формате: <strong>15 usd in rub</strong> или <strong>100 евро в долларах</strong>
+                    </p>
+                    
+                    <div class="input-container">
+                        <div class="input-group">
+                            <input type="text" id="converter-input" placeholder="15 usd in rub" autocomplete="off">
+                            <button id="convert-btn" class="action-btn">
+                                <i class="fas fa-exchange-alt"></i> Конвертировать
+                            </button>
+                        </div>
+                        <div class="input-hints">
+                            <span class="hint">Примеры запросов:</span>
+                            <span class="hint-example">100 usd to eur</span>
+                            <span class="hint-example">50 евро в рублях</span>
+                        </div>
+                    </div>
+                    
+                    <div class="result-container">
+                        <div class="result-placeholder" id="result-placeholder">
+                            <i class="fas fa-arrow-down"></i>
+                            <p>Результат появится здесь</p>
+                        </div>
+                        <div class="result" id="conversion-result"></div>
+                    </div>
+                    
+                    <div class="quick-converters">
+                        <h3>Быстрая конвертация</h3>
+                        <div class="quick-converter-grid">
+                            <div class="quick-converter">
+                                <input type="number" id="quick-amount" placeholder="100" value="100" min="0" step="0.01">
+                                <select id="quick-from">
+                                    <option value="USD">USD</option>
+                                    <option value="EUR">EUR</option>
+                                    <option value="RUB">RUB</option>
+                                    <option value="GBP">GBP</option>
+                                </select>
+                                <span class="quick-arrow">→</span>
+                                <select id="quick-to">
+                                    <option value="RUB">RUB</option>
+                                    <option value="USD">USD</option>
+                                    <option value="EUR">EUR</option>
+                                    <option value="GBP">GBP</option>
+                                </select>
+                                <button id="quick-convert-btn" class="quick-action-btn">
+                                    <i class="fas fa-bolt"></i>
+                                </button>
+                            </div>
+                            <div class="quick-result" id="quick-result"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="rates-page" class="page">
+                <div class="rates-container">
+                    <h2><i class="fas fa-chart-line"></i> Текущие курсы валют</h2>
+                    <p class="page-description">
+                        Курсы обмена для базовой валюты: <strong id="base-currency-display">RUB</strong>
+                        <span class="last-updated" id="last-updated"></span>
+                    </p>
+                    
+                    <div class="rates-grid" id="rates-grid">
+                    </div>
+                    
+                    <div class="popular-currencies">
+                        <h3>Популярные валюты</h3>
+                        <div class="popular-grid" id="popular-currencies">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <!-- <p>Курсы валют обновляются в реальном времени с использованием <a href="https://exchangerate.host/" target="_blank">ExchangeRate API</a></p> -->
+            <p class="cache-info">Ананьев Евгений и Ко 2025 г.</p>
+        </footer>
+
+        <div class="notification" id="notification"></div>
+    </div>
+
+    <script src="currency-service.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
